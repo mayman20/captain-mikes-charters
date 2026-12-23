@@ -47,6 +47,21 @@ const policyHighlights = [
   },
 ];
 
+const boatPhotos = [
+  {
+    name: "The 25 Regulator",
+    src: "/homepage/boat_regulator.jpg",
+    alt: "The 25 Regulator, Patriot, under way in the harbor with a group aboard",
+    position: "object-[center_30%]",
+  },
+  {
+    name: "The 206 Sailfish",
+    src: "/homepage/rates_bg.jpg",
+    alt: "The 206 Sailfish idling on calm grey water off Point Judith",
+    position: "object-[center_60%]",
+  },
+];
+
 const formatPrice = (price: number) => `$${price.toLocaleString("en-US")}`;
 
 export default function Home() {
@@ -200,15 +215,22 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-[1.5rem] border border-[#ddd3bd] shadow-[0_20px_45px_-36px_rgba(15,23,42,0.55)]">
-              <img
-                src="/homepage/rates_bg.jpg"
-                alt="The 206 Sailfish idling on calm grey water off Point Judith"
-                className="h-full max-h-[640px] w-full object-cover object-[center_60%]"
-              />
-              <span className="absolute bottom-4 left-4 rounded-full border border-white/30 bg-slate-950/60 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
-                The 206 Sailfish
-              </span>
+            <div className="grid gap-4">
+              {boatPhotos.map((boat) => (
+                <div
+                  key={boat.name}
+                  className="relative overflow-hidden rounded-[1.5rem] border border-[#ddd3bd] shadow-[0_20px_45px_-36px_rgba(15,23,42,0.55)]"
+                >
+                  <img
+                    src={boat.src}
+                    alt={boat.alt}
+                    className={`aspect-[4/3] w-full object-cover lg:aspect-[2/1] ${boat.position}`}
+                  />
+                  <span className="absolute bottom-4 left-4 rounded-full border border-white/30 bg-slate-950/60 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+                    {boat.name}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
         </section>
